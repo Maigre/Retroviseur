@@ -71,19 +71,31 @@ ssh kxkm-prod 'cat > /etc/nginx/sites-enabled/retroviseur.waverz.net.conf && ngi
 
 ### The old address: soft move, then 301 (D56)
 
-Until about **2026-10-10**, `retroviseur.37m.gr` still serves the app, which moves
-each phone over as soon as it holds no roll of its own (`src/lib/move.ts`). Then
-replace the body of `deploy/kxkm-prod/retroviseur.37m.gr.conf`'s server block
-(keep TLS, `access_log off` and the limits) with:
+From 2026-09-26, `retroviseur.37m.gr` kept serving the app, which moved each phone
+over as soon as it held no roll of its own (`src/lib/move.ts`). **Since 2026-11-08
+it is a hard 301** (no roll was in progress, so it closed a week ahead of the
+planned 2026-11-15). In `deploy/kxkm-prod/retroviseur.37m.gr.conf` only `location /`
+changed, from the proxy to holden to:
 
 ```nginx
-    # uploads already under way on an old page may still finish
-    location /api/lab/ { limit_req zone=retro_lab burst=30 nodelay; proxy_pass http://100.67.173.80; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; }
-    location / { return 301 https://retroviseur.waverz.net$request_uri; }
+    location / {
+        return 301 https://retroviseur.waverz.net$request_uri;
+    }
 ```
 
-and apply it like the block above. The app code for the old host can go a release
-or two later.
+Everything else in the server block stays as it was: TLS, `access_log off`, the
+server-level limits, and the whole `location /api/lab/` (both `limit_req` zones,
+http/1.1, 120 s timeouts), so uploads already under way on an old page still
+finish. nginx runs `return` before `limit_req`, so the 301 itself isn't
+rate-limited; a redirect costs nothing upstream. Apply a change to it like the
+blocks above:
+
+```sh
+ssh kxkm-prod 'cat > /etc/nginx/sites-enabled/retroviseur.37m.gr.conf && nginx -t && systemctl reload nginx' \
+  < deploy/kxkm-prod/retroviseur.37m.gr.conf
+```
+
+The app code for the old host (`src/lib/move.ts`) can go a release or two later.
 
 ## Validating on a phone from the laptop (LAN)
 
