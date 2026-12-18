@@ -553,6 +553,20 @@ where the phone has it. On the Jelly Star that is 3264 × 2448: frames of 3264 �
 2176 (~7 MP, a 300 dpi print up to ~18 × 28 cm) — blackout ~0.9 s, darkroom
 0.35 s. Phones with a 12 MP output still give the full 4096 of D58.
 
+## D63 — Two licences: AGPL-3.0, plus a store grant · 2026-12-18
+
+Thomas, before any store submission: the code stays AGPL-3.0 for everyone, and
+a separate store grant ([LICENSE-STORE.md](../LICENSE-STORE.md)) lets the
+copyright holder and the publisher designated in writing (Trente-sept today)
+ship the official apps on the App Store and Google Play under those stores'
+terms, which AGPL-3.0 alone does not allow. Contributors agree to both
+([CONTRIBUTING.md](../CONTRIBUTING.md)). Copyright holder: Thomas BOHL (maigre).
+
+Not AGPL-or-MPL-2.0: MPL would let anyone ship a store fork or run a closed lab
+clone, and a version released under MPL stays MPL. This choice can still add
+MPL later; MPL cannot be taken back. `package.json` keeps `AGPL-3.0-only`: the
+grant is not a public licence.
+
 ---
 
 ## Open questions

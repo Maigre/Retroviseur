@@ -58,5 +58,12 @@ Font License 1.1), the same face as waverz.net.
 
 ## License
 
+Copyright © 2026 Thomas BOHL (maigre)
+
 [AGPL-3.0](LICENSE) — the code is open, and so must be any fork, including one
 run as a hosted service (e.g. a clone of the future lab backend).
+
+The official builds on the App Store and Google Play go out under a separate
+[store grant](LICENSE-STORE.md), held by the copyright holder and the publisher
+designated there; nobody else gets it. Contributions are accepted under both —
+see [CONTRIBUTING.md](CONTRIBUTING.md).
